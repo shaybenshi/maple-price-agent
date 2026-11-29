@@ -1,0 +1,22 @@
+{
+  "_help": "Items to watch. Names must match Cozy Markets exactly. buy_below / sell_above are optional prices in mesos (null = off). 'mine' lists copies you own with their stats.",
+  "move_alert_percent": 8,
+  "items": [
+    {"name": "Steely Throwing Knives", "buy_below": 16000000, "sell_above": 21000000},
+    {"name": "Tobi Throwing Stars", "buy_below": null, "sell_above": null},
+    {"name": "Ilbi Throwing Stars", "buy_below": null, "sell_above": null},
+    {"name": "Claw Attack Scroll: Greater", "buy_below": null, "sell_above": null},
+    {"name": "Gloves Attack Scroll: Intermediate", "buy_below": null, "sell_above": null},
+    {"name": "Overall Armor LUK Scroll: Intermediate", "buy_below": null, "sell_above": null},
+    {"name": "Overall Armor INT Scroll: Intermediate", "buy_below": null, "sell_above": null},
+    {"name": "Cromi", "buy_below": null, "sell_above": null,
+     "mine": [{"stats": {"MATK": 114, "WATK": 57}, "upgrades_left": 0, "scrolled": "+7"}]},
+    {"name": "Dark Cleave", "buy_below": null, "sell_above": null,
+     "mine": [{"stats": {"WATK": 10, "LUK": 4}, "upgrades_left": 0, "scrolled": "+5"}]},
+    {"name": "Blue Calaf", "buy_below": null, "sell_above": null,
+     "mine": [
+       {"stats": {"INT": 28, "WDEF": 71, "MDEF": 77}, "upgrades_left": 1, "scrolled": "+8"},
+       {"stats": {"INT": 30, "WDEF": 68, "MDEF": 77}, "upgrades_left": 0, "scrolled": "+9"}
+     ]}
+  ]
+}

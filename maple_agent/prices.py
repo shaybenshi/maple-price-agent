@@ -82,12 +82,14 @@ def latest_prices(conn, world: str = COZY_WORLD) -> list:
     ).fetchall()
 
 
-def find_item(conn, name: str, world: str = COZY_WORLD):
-    """Match a name read from a screenshot to a priced item (tolerates small OCR mistakes)."""
+def find_item(conn, name: str, world: str = COZY_WORLD, exact: bool = False):
+    """Match a name to a priced item. exact=False tolerates small mistakes from reading screenshots."""
     rows = latest_prices(conn, world)
     by_name = {r["name"].lower(): r for r in rows}
     if name.lower() in by_name:
         return by_name[name.lower()]
+    if exact:
+        return None
     match = difflib.get_close_matches(name.lower(), by_name.keys(), n=1, cutoff=0.8)
     return by_name[match[0]] if match else None
 
