@@ -2,7 +2,7 @@
 
 AI agent that values MapleStory Classic items from screenshots and tracks Free Market prices.
 
-- **Screenshot reader** – hover an item in game, press F8; a local vision model (Ollama, `qwen2.5vl`) reads the tooltip into structured stats. The tool only takes screenshots, it never interacts with the game.
+- **Screenshot reader** – while playing, open an item's tooltip and press Win + PrtScn (Windows' own screenshot). After closing the game, a local vision model (Ollama, `qwen2.5vl`) reads the tooltips into structured stats. Nothing runs next to the game.
 - **Price data** – usual Free Market prices, trends and 30-day history from the Cozy Markets Data API, stored in SQLite with ETag caching.
 - **Coming next** – stat-aware valuation, a mage/thief watchlist with Telegram alerts, a Streamlit dashboard, and a tool-using agent you can ask questions.
 
@@ -17,12 +17,12 @@ copy .env.example .env      # then put your keys in .env
 ## Use
 
 ```bash
-python -m maple_agent.capture               # F8 over an item -> read and saved
+python -m maple_agent.scan                  # after closing the game: read new screenshots
 python -m maple_agent.vision captures/x.png # read one saved screenshot
 python -m maple_agent.prices "Fairy Wand"   # fetch prices and look up an item
 ```
 
-If the hotkey doesn't react while the game window is focused, the game is probably running as administrator: run the terminal as administrator too.
+Screenshots are read from Pictures\Screenshots (set SCREENSHOTS_DIR in .env to change it).
 
 ## Credits
 
