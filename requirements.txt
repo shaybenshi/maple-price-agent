@@ -1,0 +1,11 @@
+httpx
+pydantic>=2
+python-dotenv
+ollama
+mss
+pynput
+pillow
+apscheduler
+streamlit
+pandas
+python-telegram-bot
